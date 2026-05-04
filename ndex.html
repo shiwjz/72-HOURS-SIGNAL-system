@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>72 HOURS : SIGNAL</title>
+
+  <style>
+   * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(112, 146, 135, 0.22), transparent 28%),
+    radial-gradient(circle at 90% 20%, rgba(178, 135, 90, 0.15), transparent 22%),
+    #101416;
+  color: #f3f1ea;
+  font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 42px 24px 70px;
+}
+
+.header {
+  margin-bottom: 26px;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    rgba(0, 0, 0, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: #d8b76f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  margin: 12px 0 0;
+  color: #b8c0bb;
+  font-size: 20px;
+}
+
+.main-board {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 18px;
+}
+
+.system-list,
+.detail-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035)),
+    rgba(0, 0, 0, 0.34);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+}
+
+.system-list {
+  padding: 18px;
+  height: fit-content;
+  position: sticky;
+  top: 18px;
+}
+
+.list-title {
+  margin: 6px 8px 14px;
+  color: #d8b76f;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.system-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 16px 15px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+  color: #e8e4d8;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.system-btn span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(216, 183, 111, 0.14);
+  color: #d8b76f;
+  font-size: 13px;
+}
+
+.system-btn:hover,
+.system-btn.active {
+  background: #d8b76f;
+  color: #101416;
+  transform: translateY(-2px);
+}
+
+.system-btn:hover span,
+.system-btn.active span {
+  background: rgba(0, 0, 0, 0.16);
+  color: #101416;
+}
+
+.detail-panel {
+  padding: 28px;
+  min-height: 680px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.status-row span {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(216, 183, 111, 0.12);
+  color: #d8b76f;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.detail-panel h2 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing: -1.5px;
+}
+
+#systemSummary {
+  margin: 12px 0 24px;
+  color: #c7cec9;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.spec-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.spec-card h3,
+.rule-section h3,
+.flow-section h3,
+.note-box h3 {
+  margin: 0 0 10px;
+  color: #d8b76f;
+  font-size: 16px;
+}
+
+.spec-card p {
+  margin: 0;
+  color: #ece8dd;
+  line-height: 1.55;
+}
+
+.rule-section,
+.flow-section {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+th,
+td {
+  padding: 14px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: #d8b76f;
+  background: rgba(216, 183, 111, 0.08);
+  font-size: 14px;
+}
+
+td {
+  color: #e7e1d4;
+}
+
+.flow-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.flow-step {
+  position: relative;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f2eee3;
+  font-weight: 800;
+}
+
+.flow-step:not(:last-child)::after {
+  content: "→";
+  margin-left: 10px;
+  color: #d8b76f;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.note-box {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.note-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.note-box li {
+  margin-bottom: 8px;
+  color: #ebe6d9;
+}
+
+.note-box p {
+  margin: 0;
+  color: #f3ead8;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.note-box.accent {
+  background: rgba(216, 183, 111, 0.13);
+  border-color: rgba(216, 183, 111, 0.26);
+}
+
+@media (max-width: 900px) {
+  .main-board,
+  .spec-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .system-list {
+    position: static;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+  <header class="header">
+    <p class="kicker">SYSTEM DESIGN DOCUMENT</p>
+    <h1>72 HOURS : SIGNAL</h1>
+    <p class="subtitle">게임 기능 단위 시스템 기획서</p>
+  </header>
+
+  <section class="main-board">
+    <aside class="system-list">
+      <p class="list-title">SYSTEM LIST</p>
+
+      <button class="system-btn active" data-system="trace">
+        <span>01</span>
+        전달 흔적 시스템
+      </button>
+
+      <button class="system-btn" data-system="door">
+        <span>02</span>
+        문 선택 시스템
+      </button>
+
+      <button class="system-btn" data-system="time">
+        <span>03</span>
+        72시간 생존 시스템
+      </button>
+
+      <button class="system-btn" data-system="clue">
+        <span>04</span>
+        단서 탐색 시스템
+      </button>
+
+      <button class="system-btn" data-system="monster">
+        <span>05</span>
+        괴물 반응 시스템
+      </button>
+
+      <button class="system-btn" data-system="resource">
+        <span>06</span>
+        자원 관리 시스템
+      </button>
+    </aside>
+
+    <section class="detail-panel">
+      <div class="status-row">
+        <span id="statusTag">CORE SYSTEM</span>
+        <span id="systemCode">SYS-01</span>
+      </div>
+
+      <h2 id="systemTitle">전달 흔적 시스템</h2>
+      <p id="systemSummary">
+        이전 생존자의 흔적이 현재 플레이어의 판단과 생존 루트에 영향을 주는 핵심 시스템.
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>시스템 목적</h3>
+          <p id="goalText"></p>
+        </div>
+
+        <div class="spec-card">
+          <h3>발동 조건</h3>
+          <p id="triggerText"></p>
+        </div>
+
+        <div class="spec-card">
+          <h3>플레이어 입력</h3>
+          <p id="inputText"></p>
+        </div>
+
+        <div class="spec-card">
+          <h3>결과 출력</h3>
+          <p id="outputText"></p>
+        </div>
+      </div>
+
+      <div class="rule-section">
+        <h3>시스템 변수</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>변수명</th>
+              <th>설명</th>
+              <th>예시 값</th>
+            </tr>
+          </thead>
+          <tbody id="variableTable"></tbody>
+        </table>
+      </div>
+
+      <div class="flow-section">
+        <h3>동작 흐름</h3>
+        <div id="flowList" class="flow-list"></div>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="note-box">
+          <h3>예외 / 실패 상황</h3>
+          <ul id="exceptionList"></ul>
+        </div>
+
+        <div class="note-box accent">
+          <h3>플레이 예시</h3>
+          <p id="exampleText"></p>
+        </div>
+      </div>
+    </section>
+  </section>
+</div>
+
+  <script>
+    const systems = {
+  trace: {
+    code: "SYS-01",
+    tag: "CORE SYSTEM",
+    title: "전달 흔적 시스템",
+    summary:
+      "이전 생존자의 흔적이 현재 플레이어의 판단과 생존 루트에 영향을 주는 핵심 시스템.",
+    goal:
+      "게임의 핵심 테마인 ‘전달’을 실제 플레이 경험으로 연결하고, 반복 플레이마다 이전 기록이 다음 생존에 영향을 주도록 만든다.",
+    trigger:
+      "방 입장 시, 특정 오브젝트 조사 시, 사망 직전, 탈출 성공 직전에 발동된다.",
+    input:
+      "플레이어가 메모, 벽 표식, 기계 기록, 음성 신호를 조사하거나 직접 기록을 남긴다.",
+    output:
+      "괴물 경고, 탈출 힌트, 자원 위치, 거짓 정보가 제공되며 다음 플레이 판단에 영향을 준다.",
+    variables: [
+      ["Trace Type", "흔적의 형태", "메모 / 벽 표식 / 기계 기록 / 음성 신호"],
+      ["Reliability", "정보 신뢰도", "정확 / 불완전 / 거짓"],
+      ["Trace Spawn", "흔적 등장 조건", "방 입장 / 오브젝트 조사 / 사망 직전"],
+      ["Record Limit", "플레이어 기록 제한", "짧은 문장 1개 또는 선택형 문구"]
+    ],
+    flow: ["흔적 발견", "내용 확인", "위험 판단", "행동 선택", "생존 결과 변화", "기록 남기기"],
+    exceptions: [
+      "정신력이 낮으면 흔적 내용이 왜곡되어 보일 수 있다.",
+      "거짓 흔적을 믿으면 위험한 선택을 하게 된다.",
+      "이미 확인한 흔적은 다시 조사해도 동일하게 출력된다."
+    ],
+    example:
+      "플레이어가 ‘형광등이 세 번 깜빡이면 숨겨.’라는 흔적을 발견한다. 이후 조명이 세 번 깜빡이면 괴물 출현 신호로 판단하고 숨을 수 있다."
+  },
+
+  door: {
+    code: "SYS-02",
+    tag: "CHOICE SYSTEM",
+    title: "문 선택 시스템",
+    summary:
+      "매 스테이지마다 두 개의 문 중 하나를 선택하고, 선택에 따라 방의 위험도와 보상이 달라지는 시스템.",
+    goal:
+      "정보가 부족한 상태에서 플레이어가 선택의 긴장감을 느끼도록 만든다.",
+    trigger:
+      "새 루프 시작 시, 방 탈출 성공 후, 괴물에게 사망 후 다시 시작할 때 발동된다.",
+    input:
+      "플레이어가 왼쪽 문 또는 오른쪽 문을 선택한다.",
+    output:
+      "선택한 문에 연결된 방으로 이동하며, 방의 위험도 / 단서 밀도 / 자원 배치가 결정된다.",
+    variables: [
+      ["Door Count", "등장하는 문 개수", "2개"],
+      ["Door Hint", "문 앞에서 제공되는 단서", "빛 / 소리 / 온도 / 진동"],
+      ["Risk Level", "방 위험도", "Low / Normal / High"],
+      ["Reward Level", "보상 정도", "자원 많음 / 단서 많음 / 안전 구역"]
+    ],
+    flow: ["두 문 등장", "제한 단서 확인", "문 선택", "방 정보 결정", "방 입장"],
+    exceptions: [
+      "선택 전에는 방의 정확한 정보를 알 수 없다.",
+      "이전 생존자의 흔적이 잘못된 문 선택을 유도할 수 있다.",
+      "사망 시 문 선택 단계로 되돌아간다."
+    ],
+    example:
+      "왼쪽 문에서는 낮은 기계음이 들리고 오른쪽 문에서는 차가운 바람이 나온다. 플레이어는 흔적과 감각 정보를 바탕으로 하나를 선택한다."
+  },
+
+  time: {
+    code: "SYS-03",
+    tag: "SURVIVAL SYSTEM",
+    title: "72시간 생존 시스템",
+    summary:
+      "방에 입장하면 72시간 제한이 시작되고 시간 경과에 따라 환경과 위험이 변화하는 시스템.",
+    goal:
+      "플레이어에게 지속적인 압박을 주고, 탐색과 생존 관리 사이의 선택을 만들기 위함이다.",
+    trigger:
+      "플레이어가 문을 선택해 방에 입장하는 순간 시작된다.",
+    input:
+      "플레이어의 탐색, 휴식, 수면, 장치 사용, 이동 행동이 시간 흐름에 영향을 준다.",
+    output:
+      "시간 경과에 따라 자원이 감소하고, 조명/소리/괴물 행동 등 환경 이벤트가 변화한다.",
+    variables: [
+      ["Time Limit", "제한 시간", "72시간"],
+      ["Time Scale", "현실 시간과 게임 시간 비율", "1초 = 게임 시간 n분"],
+      ["Sleep Speed", "수면 시 시간 가속", "10배"],
+      ["Event Phase", "시간대별 위험 변화", "초반 / 중반 / 후반"]
+    ],
+    flow: ["방 입장", "72시간 시작", "자원 감소", "환경 변화", "탈출 or 생존 판정"],
+    exceptions: [
+      "안전하지 않은 상태에서는 수면할 수 없다.",
+      "일부 이벤트는 특정 시간대에만 발생한다.",
+      "72시간 전에 탈출 조건을 달성하면 조기 탈출이 가능하다."
+    ],
+    example:
+      "후반 시간대에 들어가면 조명이 더 자주 깜빡이고 괴물의 탐지 반응이 빨라진다."
+  },
+
+  clue: {
+    code: "SYS-04",
+    tag: "PUZZLE SYSTEM",
+    title: "단서 탐색 시스템",
+    summary:
+      "방 안의 오브젝트를 조사해 탈출 규칙, 암호, 열쇠, 장치 단서를 찾는 시스템.",
+    goal:
+      "플레이어가 방 구조를 관찰하고 추리하여 조기 탈출 루트를 발견하도록 만든다.",
+    trigger:
+      "플레이어가 조사 가능한 오브젝트 근처에서 상호작용할 때 발동된다.",
+    input:
+      "플레이어가 책장, 환풍구, 장치, 벽 표식, 잠긴 상자 등을 조사한다.",
+    output:
+      "암호, 열쇠, 장치 작동법, 탈출 조건, 위험 경고 등의 단서가 제공된다.",
+    variables: [
+      ["Clue Type", "단서 종류", "암호 / 열쇠 / 장치 / 위치 정보"],
+      ["Spawn Point", "단서 위치", "책장 / 환풍구 / 서랍 / 벽"],
+      ["Required Action", "필요 행동", "조사 / 밀기 / 조합 / 입력"],
+      ["Escape Value", "탈출 기여도", "필수 / 보조 / 함정"]
+    ],
+    flow: ["오브젝트 발견", "조사", "단서 획득", "기록 저장", "탈출 조건 갱신"],
+    exceptions: [
+      "같은 방이어도 단서 위치는 매번 달라질 수 있다.",
+      "일부 단서는 거짓 정보일 수 있다.",
+      "정신력이 낮으면 단서 텍스트가 깨져 보일 수 있다."
+    ],
+    example:
+      "플레이어가 왼쪽 책장을 밀자 숨겨진 금고가 나오고, 이전 흔적에서 본 숫자로 금고를 열 수 있다."
+  },
+
+  monster: {
+    code: "SYS-05",
+    tag: "THREAT SYSTEM",
+    title: "괴물 반응 시스템",
+    summary:
+      "괴물이 소음, 빛, 시간, 특정 행동에 반응해 플레이어를 추적하고 공격하는 시스템.",
+    goal:
+      "플레이어가 무작정 빠르게 탐색하지 못하게 만들고, 은신과 판단을 요구한다.",
+    trigger:
+      "소음 수치 상승, 손전등 사용, 특정 시간대 진입, 금지 행동 수행 시 발동된다.",
+    input:
+      "플레이어의 달리기, 문 강제 개방, 장치 작동, 손전등 사용 등이 입력으로 작용한다.",
+    output:
+      "괴물의 경계, 접근, 추적, 공격 상태가 변화한다.",
+    variables: [
+      ["Detect Type", "감지 방식", "소음 / 빛 / 거리 / 시간"],
+      ["Alert Level", "경계 단계", "평상 / 의심 / 추적 / 공격"],
+      ["Wait Time", "등장 후 공격 전 대기 시간", "n초"],
+      ["Attack Result", "공격 결과", "피해 / 즉사 / 추적 지속"]
+    ],
+    flow: ["자극 발생", "괴물 감지", "경계 상승", "추적 시작", "은신 성공 or 사망"],
+    exceptions: [
+      "소음이 낮으면 괴물이 반응하지 않을 수 있다.",
+      "안전지대에서는 추적이 중단된다.",
+      "특정 흔적을 읽으면 괴물의 반응 조건을 미리 알 수 있다."
+    ],
+    example:
+      "플레이어가 문을 강제로 열어 소음이 크게 발생하면 괴물이 해당 위치로 이동한다."
+  },
+
+  resource: {
+    code: "SYS-06",
+    tag: "MANAGEMENT SYSTEM",
+    title: "자원 관리 시스템",
+    summary:
+      "체력, 허기, 정신력, 전력, 소음 수치를 관리해 생존 가능성을 조절하는 시스템.",
+    goal:
+      "탐색과 생존 사이의 균형을 만들고 플레이어가 행동의 비용을 고려하게 만든다.",
+    trigger:
+      "시간 경과, 이동, 조사, 손전등 사용, 피해, 긴장 이벤트 발생 시 수치가 변화한다.",
+    input:
+      "플레이어의 행동 선택과 아이템 사용이 자원 변화에 영향을 준다.",
+    output:
+      "자원 상태에 따라 이동, 조사, 시야, 판단, 괴물 위험도가 달라진다.",
+    variables: [
+      ["Health", "체력", "공격 / 함정 / 낙하로 감소"],
+      ["Hunger", "허기", "시간 경과와 행동으로 감소"],
+      ["Mentality", "정신력", "어둠 / 고립 / 괴물 이벤트로 감소"],
+      ["Power", "전력", "손전등 / 장치 사용으로 감소"]
+    ],
+    flow: ["행동 수행", "자원 변화", "위험 상태 판정", "플레이 제한 적용", "회복 자원 탐색"],
+    exceptions: [
+      "허기가 낮으면 체력 회복이 제한된다.",
+      "전력이 없으면 손전등과 일부 장치를 사용할 수 없다.",
+      "정신력이 낮으면 환청과 잘못된 정보가 나타날 수 있다."
+    ],
+    example:
+      "전력이 부족한 상태에서 손전등을 오래 켜면 시야 확보가 어려워지고, 괴물의 위치 판단도 힘들어진다."
+  }
+};
+
+const buttons = document.querySelectorAll(".system-btn");
+
+const statusTag = document.getElementById("statusTag");
+const systemCode = document.getElementById("systemCode");
+const systemTitle = document.getElementById("systemTitle");
+const systemSummary = document.getElementById("systemSummary");
+const goalText = document.getElementById("goalText");
+const triggerText = document.getElementById("triggerText");
+const inputText = document.getElementById("inputText");
+const outputText = document.getElementById("outputText");
+const variableTable = document.getElementById("variableTable");
+const flowList = document.getElementById("flowList");
+const exceptionList = document.getElementById("exceptionList");
+const exampleText = document.getElementById("exampleText");
+
+function renderSystem(key) {
+  const data = systems[key];
+
+  statusTag.textContent = data.tag;
+  systemCode.textContent = data.code;
+  systemTitle.textContent = data.title;
+  systemSummary.textContent = data.summary;
+
+  goalText.textContent = data.goal;
+  triggerText.textContent = data.trigger;
+  inputText.textContent = data.input;
+  outputText.textContent = data.output;
+
+  variableTable.innerHTML = data.variables
+    .map(
+      row => `
+      <tr>
+        <td>${row[0]}</td>
+        <td>${row[1]}</td>
+        <td>${row[2]}</td>
+      </tr>
+    `
+    )
+    .join("");
+
+  flowList.innerHTML = data.flow
+    .map(step => `<div class="flow-step">${step}</div>`)
+    .join("");
+
+  exceptionList.innerHTML = data.exceptions
+    .map(item => `<li>${item}</li>`)
+    .join("");
+
+  exampleText.textContent = data.example;
+}
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    renderSystem(button.dataset.system);
+  });
+});
+
+renderSystem("trace");
+  </script>
+</body>
+</html>
